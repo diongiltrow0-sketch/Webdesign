@@ -1,0 +1,86 @@
+<!-- Example code follows, adapt as needed -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Print Hub</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background:#0f172a; color:#fff; }
+    header { padding:20px; text-align:center; background:#020617; }
+    nav a { margin:0 15px; color:#38bdf8; text-decoration:none; }
+    section { padding:40px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .card { background:#1e293b; padding:20px; border-radius:12px; }
+    video { width:100%; border-radius:12px; }
+    button { padding:10px 20px; border:none; border-radius:8px; background:#38bdf8; color:#000; cursor:pointer; }
+    #login, #members { display:none; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>3D Print Hub</h1>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#login">Members</a>
+  </nav>
+</header>
+<section id="services">
+  <h2>Our Printing Services</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Filament Printing (FDM)</h3>
+      <p>2 High-quality filament printers for durable parts.</p>
+    </div>
+    <div class="card">
+      <h3>Resin Printing (SLA)</h3>
+      <p>2 precision resin printers for detailed models.</p>
+    </div>
+  </div>
+</section>
+<section id="gallery">
+  <h2>Printed Objects</h2>
+  <div class="grid">
+    <video autoplay muted loop>
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+    <video autoplay muted loop>
+      <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+<section id="login">
+  <h2>Members Login</h2>
+  <input type="password" id="password" placeholder="Enter password">
+  <input type="text" id="otp" placeholder="Enter 2FA code">
+  <button onclick="login()">Login</button>
+</section>
+<section id="members">
+  <h2>Members Only Area</h2>
+  <p>Welcome! Upload your 3D models and manage prints.</p>
+</section>
+<script>
+  const correctPassword = "1234";
+  const correctOTP = "000000";
+
+  function login(){
+    const pass = document.getElementById('password').value;
+    const otp = document.getElementById('otp').value;
+
+    if(pass === correctPassword && otp === correctOTP){
+      document.getElementById('members').style.display = 'block';
+      document.getElementById('login').style.display = 'none';
+      alert('Access granted');
+    } else {
+      alert('Invalid credentials');
+    }
+  }
+
+  // Show login section when Members clicked
+  document.querySelector('a[href="#login"]').addEventListener('click', function(){
+    document.getElementById('login').style.display = 'block';
+  });
+</script>
+</body>
+</html>
